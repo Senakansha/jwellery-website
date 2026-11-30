@@ -26,13 +26,13 @@
     <td width="33.33%"><img src="public/images/jewel-60.jpg" width="100%" alt="The Dune Linen Suit in ivory"></td>
   </tr>
   <tr>
-    <td><strong>Fine Jewellery · 52 pieces</strong><br>Gold, diamonds, bridal sets, pearls, emeralds and signets.</td>
+    <td><strong>Fine Jewellery · 68 pieces</strong><br>Temple gold, bridal haars, kundan, mangalsutras, diamonds and pearls.</td>
     <td><strong>Women · 72 pieces</strong><br>Evening gowns, day dresses, silk separates and tailoring.</td>
     <td><strong>Men · 72 pieces</strong><br>Linen suits, kurtas, waistcoats, shirts and knitwear.</td>
   </tr>
 </table>
 
-All **196 demo products** are priced in INR. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
+All **212 demo products** are priced in INR. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
 
 ## From collection to checkout
 

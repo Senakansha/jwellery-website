@@ -25,7 +25,7 @@ export function Catalog({search=false,fashion=false}:{search?:boolean;fashion?:b
   const materials=[...new Set(base.map(p=>p.material))].sort();
   const tokens=searchable(query).trim().split(/\s+/).filter(Boolean);
   const filtered=base.filter(p=>{
-    const description=searchable([p.name,p.category,p.material,p.group,p.kind,p.description].join(' '));
+    const description=searchable([p.name,p.category,p.material,p.group,p.kind,p.description,p.kind==='jewellery'?p.purity:p.fit].join(' '));
     const matches=tokens.every(token=>token==='women'||token==='men' ? p.group===token || (token==='men'&&p.group==='mens-jewellery') : description.includes(token));
     return matches&&(!category||p.category===category)&&(!metal||p.material===metal)&&p.price>=min&&p.price<=max;
   });

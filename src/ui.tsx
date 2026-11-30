@@ -1,11 +1,11 @@
 import {useEffect,useState,type FormEvent,type ReactNode} from 'react';
 import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
-import {ArrowRight,ArrowUpRight,Heart,Instagram,Menu,Search,ShoppingBag,X,Minus,Plus,Check} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Diamond,Heart,Instagram,Menu,Search,ShoppingBag,X,Minus,Plus,Check} from 'lucide-react';
 import {AnimatePresence,motion} from 'framer-motion';
 import {collections,money,type Product} from './data';
 import {useShop} from './store';
 
-export function Brand(){return <Link className="brand" to="/" aria-label="Maison Avelore home"><span>MAISON AVELORE</span><small>JEWELLERY &amp; READY-TO-WEAR</small></Link>}
+export function Brand(){return <Link className="brand" to="/" aria-label="Maison Avelore home"><Diamond className="brand-mark" aria-hidden="true"/><span>MAISON AVELORE</span><small>INDIAN FINE JEWELLERY</small></Link>}
 export function Header(){
   const {count,wishlist}=useShop();
   const [panel,setPanel]=useState<'menu'|'search'|null>(null);
@@ -19,7 +19,7 @@ export function Header(){
     return ()=>window.removeEventListener('keydown',close);
   },[]);
   function search(event:FormEvent){event.preventDefault();if(query.trim()){setPanel(null);navigate('/search?q='+encodeURIComponent(query.trim()));}}
-  const links=[['Home','/'],['Jewellery','/shop'],['Women','/fashion/women'],['Men','/fashion/men'],['About','/about']];
+  const links=[['Jewellery','/shop'],['Bridal','/collections/bridal'],['Temple Gold','/collections/temple'],['Kundan','/collections/kundan'],['Women','/fashion/women'],['Men','/fashion/men']];
   return <><div className="announcement">Complimentary insured shipping on orders of ₹50,000 or more <span>◆</span></div>
     <header className="header"><div className="nav-shell">
       <button className="icon mobile-menu" aria-label="Toggle menu" aria-expanded={panel==='menu'} onClick={()=>setPanel(panel==='menu'?null:'menu')}>{panel==='menu'?<X/>:<Menu/>}</button>
@@ -30,7 +30,7 @@ export function Header(){
         <Link className="icon" to="/cart" aria-label={count+' items in shopping bag'}><ShoppingBag/><b>{count}</b></Link></div>
     </div>
     <AnimatePresence>{panel&&<motion.div className="nav-panel" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}>
-      {panel==='search'?<form className="search-form" role="search" onSubmit={search}><Search size={20}/><input autoFocus aria-label="Search the store" placeholder="Search jewellery, clothing or materials" value={query} onChange={event=>setQuery(event.target.value)} required/><button className="button dark">Search</button><button type="button" className="icon close-search" aria-label="Close search" onClick={()=>setPanel(null)}><X/></button></form>:<nav aria-label="Mobile navigation">{[...links,['Men’s Jewellery','/collections/mens-jewellery'],['Bridal Jewellery','/collections/bridal'],['Wishlist','/wishlist']].map(([label,to])=><NavLink key={to} to={to} end>{label}<ArrowRight size={16}/></NavLink>)}</nav>}
+      {panel==='search'?<form className="search-form" role="search" onSubmit={search}><Search size={20}/><input autoFocus aria-label="Search the store" placeholder="Search for jhumkas, kundan or occasionwear" value={query} onChange={event=>setQuery(event.target.value)} required/><button className="button dark">Search</button><button type="button" className="icon close-search" aria-label="Close search" onClick={()=>setPanel(null)}><X/></button></form>:<nav aria-label="Mobile navigation">{[...links,['Mangalsutras','/collections/mangalsutra'],['Our Story','/about'],['Wishlist','/wishlist']].map(([label,to])=><NavLink key={to} to={to} end>{label}<ArrowRight size={16}/></NavLink>)}</nav>}
     </motion.div>}</AnimatePresence></header></>;
 }
 export function Newsletter({footer=false}:{footer?:boolean}){

@@ -285,3 +285,39 @@ details a{font-size:12px;text-decoration:underline}
   .department-hero img{height:365px;grid-row:1;object-position:50% 37%}
   .department-hero h1{font-size:55px;margin-block:8px;max-width:12ch}
 }
+
+:root{--ivory:#fcf7ed;--gold:#d6aa65;--espresso:#2a1717;--beige:#f2e4d4;--charcoal:#3f2925;--muted:#735f55;--line:#e6d5c2;--heritage-wine:#501b27}
+.announcement{background:var(--heritage-wine);color:#fff0d8}
+.header{background:#fff9ee}
+.brand{position:relative;padding-left:27px;color:var(--heritage-wine)}
+.brand-mark{position:absolute;left:0;top:3px;width:21px;height:21px;color:#a67741;stroke-width:1.15}
+.footer .brand{color:#fff0d8}
+.desktop-nav{gap:clamp(12px,1.6vw,26px)}
+.desktop-nav a{white-space:nowrap}
+.hero{background:#321216;min-height:clamp(500px,44vw,700px)}
+.hero-image{object-position:center 43%}
+.hero-shade{background:linear-gradient(90deg,#280c13e8 0%,#280c1378 40%,transparent 68%)}
+.hero-copy{max-width:650px}
+.hero h1{font-size:clamp(62px,6.65vw,100px)}
+.hero-actions .ivory{background:#f8e5c2}
+.hero-actions .ivory:hover{background:#e3be81}
+.categories .category-card div{aspect-ratio:1.19;border:1px solid #e8d5be}
+.categories .category-card span{color:var(--heritage-wine)}
+.sellers,.jewel-edits{background:#f6eadc}
+.page-banner{background:#f1e1cf;color:var(--heritage-wine)}
+.button.dark,.toast{background:var(--heritage-wine)}
+.button.dark:hover:not(:disabled){background:#6d2838}
+.signature{background:#401820}
+.signature>img{object-position:center 64%}
+.signature::after{background:linear-gradient(90deg,#2d0d17ed 0%,#2d0d1770 54%,transparent 84%)}
+.footer{background:#32151b}
+@media(max-width:840px){.hero h1{font-size:clamp(55px,9vw,79px)}}
+@media(max-width:640px){
+  .brand{padding-left:0}.brand-mark{display:none}
+  .nav-panel{max-height:calc(100dvh - 60px);overflow:auto}
+  .hero{min-height:570px}
+  .hero-image{object-position:50% 28%}
+  .hero-shade{background:linear-gradient(0deg,#270b12 0%,#270b12d6 22%,#270b1222 62%,transparent 75%)}
+  .hero h1{font-size:clamp(47px,11vw,62px)}
+  .categories .category-card:last-child div{aspect-ratio:2.25}
+}

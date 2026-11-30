@@ -5,11 +5,15 @@ export const collections = [
   {id:'necklaces', title:'Necklaces', image:12, text:'Close to the heart, from delicate pendants to striking silhouettes.'},
   {id:'earrings', title:'Earrings', image:18, text:'From discreet points of light to shapes that catch every glance.'},
   {id:'bracelets', title:'Bracelets', image:24, text:'Gold that follows the movement of your wrist.'},
-  {id:'bridal', title:'Bridal Jewellery', image:30, text:'Jewels for the day you remember and the years that follow.'},
+  {id:'bridal', title:'Bridal Jewellery', image:140, text:'Wedding haars, chokers, bangles and diamond sets for the ceremonies that matter.'},
   {id:'pearls', title:'Pearls', image:36, text:'Softly luminous freshwater pearls set in warm gold.'},
   {id:'emeralds', title:'Emeralds', image:40, text:'Deep green stones in clean, sculptural gold settings.'},
   {id:'mens-jewellery', title:'Men’s Jewellery', image:44, text:'Signets, chains and cufflinks with quiet character.'},
   {id:'gold-objects', title:'The Gold Objects', image:48, text:'Jewels for the lapel, neckline and ankle.'},
+  {id:'temple', title:'Temple Gold', image:132, text:'Lotus, peacock and Lakshmi motifs in warm antique-finish gold.'},
+  {id:'kundan', title:'Kundan', image:136, text:'Luminous settings, pearl fringes and colour for the wedding season.'},
+  {id:'mangalsutra', title:'Mangalsutras', image:144, text:'Black beads and gold, from an understated daily chain to a statement pendant.'},
+  {id:'everyday', title:'Everyday Gold', image:146, text:'Lightweight gold and small touches of colour for every day.'},
 ];
 const designs = [
   ['The Serein Ring','The Solstice Band','The Céleste Ring','The Arc Band','The Élan Ring','The Alba Eternity Band'],
@@ -55,6 +59,30 @@ const originalJewellery = designs.flatMap((row,r) => row.map((name,i) => {
 export type Product = Omit<typeof originalJewellery[number],'kind'|'purity'|'weight'> & (
   {kind:'jewellery';purity:string;weight:string} | {kind:'fashion';fit:string;care:string}
 );
+const heritageDesigns = [
+  ['Lakshmi Temple Necklace','temple','Temple Necklaces',128900,'Yellow Gold','A sculpted Lakshmi pendant is framed by beads and repeating temple motifs.','36.8'],
+  ['Mayura Gold Jhumkas','temple','Jhumkas',58900,'Yellow Gold','Peacock motifs sit above finely detailed bell-shaped drops.','15.2'],
+  ['Kamala Lotus Pendant','temple','Temple Pendants',39500,'Yellow Gold','A raised lotus motif sits on a finely worked antique-finish pendant.','9.1'],
+  ['Valli Temple Bangle','temple','Bangles',78500,'Yellow Gold','Granulated gold borders frame an ornate antique-finish bangle.','19.4'],
+  ['Noor Emerald Kundan Choker','kundan','Kundan Necklaces',119900,'Gold & Kundan','Clear kundan settings and emerald-green drops frame the neckline.','27.2'],
+  ['Meher Kundan Chandbalis','kundan','Chandbalis',46500,'Gold & Kundan','Crescent earrings with luminous settings and a delicate fringe.','12.8'],
+  ['Gul Kundan Ring','kundan','Kundan Rings',35900,'Gold & Kundan','A ruby-red centre sits inside a border of luminous kundan settings.','7.4'],
+  ['Sitara Kundan Bracelet','kundan','Kundan Bracelets',54900,'Gold & Kundan','Pearl accents soften a procession of kundan-set links.','14.6'],
+  ['Anvaya Bridal Haar','bridal','Bridal Necklaces',279000,'Yellow Gold','Layered gold strands give this long wedding necklace its generous silhouette.','69.5'],
+  ['Aarohi Maang Tikka','bridal','Maang Tikkas',43900,'Yellow Gold','A sculptural gold drop rests below a fine centre-parting chain.','11.6'],
+  ['Veda Wedding Choker Set','bridal','Bridal Jewellery',219000,'Yellow Gold','An ornate wedding choker is paired with matching earrings.','54.7'],
+  ['Raaga Bridal Bangle','bridal','Bangles',115000,'Gold & Gemstones','Ruby-coloured accents punctuate a richly worked gold bangle.','28.2'],
+  ['Anaya Gold Mangalsutra','mangalsutra','Mangalsutras',54900,'Yellow Gold','Black beads lead to a sculpted gold centrepiece.','12.2'],
+  ['Diya Daily Mangalsutra','mangalsutra','Mangalsutras',30500,'Yellow Gold','A short, light black-bead chain with a small gold pendant.','6.4'],
+  ['Amba Paisley Pendant','everyday','Gold Necklaces',32900,'Yellow Gold','A softly curved paisley pendant sits on a fine gold chain.','7.1'],
+  ['Leela Garnet Ring','everyday','Gemstone Rings',38900,'Gold & Gemstones','A garnet-coloured centre brings a warm red note to a polished gold ring.','8.2'],
+] as const;
+const heritageProducts:Product[]=heritageDesigns.map(([name,group,category,price,material,description,weight],index)=>{
+  const photo=132+index;
+  const purity=group==='kundan'||material==='Gold & Gemstones'?'18K (750)':'22K (916)';
+  const sizes=category.endsWith('Rings')?['10','12','14','16','18']:category==='Bangles'?['2.4','2.6','2.8']:category.endsWith('Bracelets')?['16 cm','17 cm','18 cm']:[];
+  return {id:196+index,name,slug:slugify(name),group,category,price,originalPrice:price,material,description,weight:weight+' g',purity,sizes,images:[picture(photo),picture(photo,true)],kind:'jewellery',rating:4.8,reviews:10+index,inStock:true,bestseller:[0,5,8,12].includes(index),newArrival:true};
+});
 export const products:Product[] = [
   ...originalJewellery,
   ...[...newJewellery,...attire].map((item,index):Product=>{
@@ -69,11 +97,12 @@ export const products:Product[] = [
       ? {...piece,kind:'fashion',fit:item.fit!,care:item.material.includes('Silk')||item.material==='Wool Blend'?'Professional dry clean':'Gentle cold wash. Hang to dry.'}
       : {...piece,kind:'jewellery',purity:'18K (750)',weight:(4.4+index*.81).toFixed(2)+' g'};
   }),
+  ...heritageProducts,
 ];
 export function groupLink(group:string){
   return departments.some(department=>department.id===group)?'/fashion/'+group:'/collections/'+group;
 }
-export const bestsellers=featured.map(id=>products[id]);
+export const bestsellers=[...heritageProducts.filter(p=>p.bestseller),...featured.slice(0,4).map(id=>products[id])];
 export const money=(amount:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount);
 export const testimonials=[
   {name:'Ananya M.',city:'Mumbai',quote:'The Serein Ring is even more beautiful in person. The weight, the finish, the way it catches the light. I wear it almost every day.'},
@@ -83,7 +112,7 @@ export const testimonials=[
 export const faqs=[
   ['Where do you deliver?','We offer insured delivery within India. Standard shipping is ₹350, and is complimentary on orders of ₹50,000 or more. Allow 3–7 business days.'],
   ['How do I find my ring size?','Measure the inside diameter of a ring that fits and compare it with your Indian ring size. Our concierge can help if you are between sizes.'],
-  ['What materials do you use?','The collection is crafted in 18-karat gold. Diamond pieces are listed with their metal and stone details on the product page.'],
+  ['What materials do you use?','Our demo catalogue includes 18-karat and 22-karat gold designs, alongside diamond, pearl and kundan pieces. Each product page lists its metal purity and materials.'],
   ['What is your return policy?','Unworn, unaltered pieces can be returned within 14 days of delivery in their original packaging. Contact our concierge to arrange a return.'],
   ['How should I care for my jewellery?','Wipe each piece with a soft cloth after wearing it and store it separately. Remove your jewellery before swimming, exercising or applying fragrance.'],
   ['Can I place an actual order?','This storefront is a demonstration. Checkout creates a temporary order confirmation on your device and does not request payment details.'],
