@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title description">
+  <title id="title">Maison Avelore</title>
+  <desc id="description">Champagne-gold lettering framed by a softly glowing diamond on an espresso background.</desc>
+  <style>
+    .glint { animation: shimmer 5s ease-in-out infinite; transform-origin: 500px 91px; }
+    .mark { animation: breathe 5s ease-in-out infinite; }
+    @keyframes shimmer { 0%, 100% { opacity: .2; transform: scale(.76); } 50% { opacity: .95; transform: scale(1.1); } }
+    @keyframes breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .glint, .mark { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="ground">
+      <stop stop-color="#4b3328"/>
+      <stop offset="1" stop-color="#241c18"/>
+    </radialGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#a9834c"/>
+      <stop offset=".52" stop-color="#f4d8a3"/>
+      <stop offset="1" stop-color="#a9834c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h1000v360H0z"/>
+  <rect x="20" y="20" width="960" height="320" fill="none" stroke="#c6a56b" stroke-opacity=".38"/>
+  <g class="mark" fill="none" stroke="url(#gold)">
+    <path d="M500 50l41 41-41 41-41-41zM500 63l28 28-28 28-28-28z"/>
+    <path d="M432 91h-60m196 0h60" opacity=".65"/>
+  </g>
+  <path class="glint" fill="#f4d8a3" d="M500 77l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/>
+  <text x="500" y="210" text-anchor="middle" fill="#f8f5ef" font-family="Georgia, serif" font-size="62" letter-spacing="7">MAISON AVELORE</text>
+  <text x="500" y="253" text-anchor="middle" fill="#dec298" font-family="Arial, sans-serif" font-size="15" letter-spacing="5">FINE JEWELLERY &amp; READY-TO-WEAR</text>
+  <path d="M460 284h80" stroke="url(#gold)"/>
+</svg>
