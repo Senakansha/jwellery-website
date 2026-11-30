@@ -26,13 +26,13 @@
     <td width="33.33%"><img src="public/images/jewel-60.jpg" width="100%" alt="The Dune Linen Suit in ivory"></td>
   </tr>
   <tr>
-    <td><strong>Fine Jewellery · 68 pieces</strong><br>Temple gold, bridal haars, kundan, mangalsutras, diamonds and pearls.</td>
+    <td><strong>Fine Jewellery · 180 pieces</strong><br>Temple gold, bridal haars, Kundan, mangalsutras, diamonds and pearls.</td>
     <td><strong>Women · 72 pieces</strong><br>Evening gowns, day dresses, silk separates and tailoring.</td>
     <td><strong>Men · 72 pieces</strong><br>Linen suits, kurtas, waistcoats, shirts and knitwear.</td>
   </tr>
 </table>
 
-All **212 demo products** are priced in INR. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
+All **324 demo products** are priced in INR. The Kundan collection includes **116 pieces**, from chokers and chandbalis to bridal passas and hathphools. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
 
 ## From collection to checkout
 
@@ -66,6 +66,7 @@ npm run preview
 | Path | What you’ll find |
 | --- | --- |
 | [src/data.ts](src/data.ts) · [src/edits.ts](src/edits.ts) | Collection copy, product data and apparel variants |
+| [src/kundan.ts](src/kundan.ts) | Kundan designs, jewellery types and stone accents |
 | [src/catalog.tsx](src/catalog.tsx) | Collection pages, search, filters and product details |
 | [src/store.tsx](src/store.tsx) | Bag, wishlist, shipping, discounts and browser persistence |
 | [src/home.tsx](src/home.tsx) · [src/pages.tsx](src/pages.tsx) | Homepage, checkout and client care |

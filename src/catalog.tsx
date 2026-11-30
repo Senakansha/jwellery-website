@@ -19,6 +19,9 @@ export function Catalog({search=false,fashion=false}:{search?:boolean;fashion?:b
   const metal=params.get('metal')??'';
   const price=params.get('price')??'';
   const sort=params.get('sort')??'featured';
+  const kundanPageSize=24;
+  const requestedCount=Number(params.get('shown'));
+  const visibleCount=current?.id==='kundan'?(Number.isSafeInteger(requestedCount)&&requestedCount>kundanPageSize?requestedCount:kundanPageSize):Infinity;
   const [min,max]=price?price.split('-').map(Number):[0,Infinity];
   const base=products.filter(p=>search||(fashion?p.group===department?.id:p.kind==='jewellery'&&(!current||p.group===current.id||p.category.endsWith(' '+current.title))));
   const categories=[...new Set(base.map(p=>p.category))].sort();
@@ -30,7 +33,12 @@ export function Catalog({search=false,fashion=false}:{search?:boolean;fashion?:b
     return matches&&(!category||p.category===category)&&(!metal||p.material===metal)&&p.price>=min&&p.price<=max;
   });
   filtered.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:sort==='newest'?Number(b.newArrival)-Number(a.newArrival)||b.id-a.id:sort==='popular'?Number(b.bestseller)-Number(a.bestseller)||b.reviews-a.reviews:0);
-  function change(key:string,value:string){const next=new URLSearchParams(params);if(value)next.set(key,value);else next.delete(key);setParams(next,{replace:true,preventScrollReset:true});}
+  function change(key:string,value:string){
+    const next=new URLSearchParams(params);
+    if(key!=='shown')next.delete('shown');
+    if(value)next.set(key,value);else next.delete(key);
+    setParams(next,{replace:true,preventScrollReset:true});
+  }
   function clear(){setParams(search&&query?{q:query}:{},{replace:true,preventScrollReset:true});}
   if(collection&&!current&&!department)return <div className="container"><Empty title="Collection not found">Discover the complete Maison collection.</Empty></div>;
   return <>{department?<section className="department-hero"><div><p className="eyebrow">Maison Avelore · Ready-to-wear</p><h1>{department.headline}</h1><p>{department.position}</p><a className="button ivory" href="#collection-pieces">Shop {department.title}</a></div><img src={department.image} alt={department.headline} fetchPriority="high"/></section>:<div className="page-banner"><div className="container"><p className="eyebrow">{search?'Find your piece':'The Maison Collection'}</p><h1>{search?'Search Results':current?.title??'All Jewellery'}</h1><p>{search?(query?'Showing matches for “'+query+'”':'Search for a piece, collection or material.'):current?.text??'Explore fine jewellery designed to be worn, kept and passed on.'}</p></div></div>}
@@ -44,7 +52,11 @@ export function Catalog({search=false,fashion=false}:{search?:boolean;fashion?:b
       {(category||metal||price||sort!=='featured')&&<button className="plain clear" onClick={clear}>Clear filters</button>}</div>
       <select aria-label="Sort products" className="sort" value={sort} onChange={e=>change('sort',e.target.value)}><option value="featured">Sort by: Featured</option><option value="popular">Most popular</option><option value="newest">Newest</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
     <p className="result-count" aria-live="polite">{filtered.length} {filtered.length===1?'piece':'pieces'}</p>
-    {filtered.length?<ProductGrid items={filtered}/>:<div className="empty"><h2>No pieces found</h2><p>Try a different search or broaden your filters.</p><button className="button dark" onClick={()=>setParams({},{replace:true})}>Reset search and filters</button></div>}
+    {filtered.length?<ProductGrid items={filtered.slice(0,visibleCount)}/>:<div className="empty"><h2>No pieces found</h2><p>Try a different search or broaden your filters.</p><button className="button dark" onClick={()=>setParams({},{replace:true})}>Reset search and filters</button></div>}
+    {filtered.length>visibleCount&&<div className="catalog-more">
+      <p>Showing {visibleCount} of {filtered.length} pieces</p>
+      <button className="button dark" onClick={()=>change('shown',String(visibleCount+kundanPageSize))}>Load more Kundan jewellery</button>
+    </div>}
   </section></>;
 }
 

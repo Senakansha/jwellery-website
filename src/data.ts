@@ -1,4 +1,5 @@
 import {attire,departments,newJewellery} from './edits';
+import {kundanDesigns} from './kundan';
 
 export const collections = [
   {id:'rings', title:'Rings', image:0, text:'Sculptural bands, luminous solitaires and rings to mark a moment.'},
@@ -11,7 +12,7 @@ export const collections = [
   {id:'mens-jewellery', title:'Men’s Jewellery', image:44, text:'Signets, chains and cufflinks with quiet character.'},
   {id:'gold-objects', title:'The Gold Objects', image:48, text:'Jewels for the lapel, neckline and ankle.'},
   {id:'temple', title:'Temple Gold', image:132, text:'Lotus, peacock and Lakshmi motifs in warm antique-finish gold.'},
-  {id:'kundan', title:'Kundan', image:136, text:'Luminous settings, pearl fringes and colour for the wedding season.'},
+  {id:'kundan', title:'Kundan', image:136, text:'Explore wedding haars, pearl-fringed chandbalis, bridal ornaments and coloured stone settings.'},
   {id:'mangalsutra', title:'Mangalsutras', image:144, text:'Black beads and gold, from an understated daily chain to a statement pendant.'},
   {id:'everyday', title:'Everyday Gold', image:146, text:'Lightweight gold and small touches of colour for every day.'},
 ];
@@ -98,6 +99,17 @@ export const products:Product[] = [
       : {...piece,kind:'jewellery',purity:'18K (750)',weight:(4.4+index*.81).toFixed(2)+' g'};
   }),
   ...heritageProducts,
+  ...kundanDesigns.map((design):Product=>{
+    const photo=148+design.index;
+    return {
+      id:212+design.index,name:design.name,slug:slugify(design.name),group:'kundan',category:design.category,
+      price:design.price,originalPrice:design.price,material:design.material,description:design.description,
+      purity:'18K (750)',weight:design.weight,sizes:design.sizes,
+      images:[picture(photo),picture(photo,true)],kind:'jewellery',
+      rating:4.7+(design.index%3)*.1,reviews:3+design.index%19,inStock:true,
+      bestseller:false,newArrival:design.index%8===0,
+    };
+  }),
 ];
 export function groupLink(group:string){
   return departments.some(department=>department.id===group)?'/fashion/'+group:'/collections/'+group;
