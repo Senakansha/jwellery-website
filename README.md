@@ -1,16 +1,18 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/avelore-banner.svg">
-    <img src="docs/avelore-cover.gif" width="100%" alt="Maison Avelore. Fine Jewellery and Ready-to-Wear. An animated cover featuring gold jewellery, womenswear and menswear.">
+    <img src="docs/avelore-cover.gif" width="100%" alt="Maison Avelore Indian fine jewellery. The animated cover fades between bridal gold, temple jewellery and an emerald Kundan choker.">
   </picture>
 </p>
 
 <h1 align="center">Maison Avelore</h1>
 
-<p align="center">Fine jewellery, eveningwear and modern tailoring in one storefront.</p>
+<p align="center">Indian bridal jewellery, temple gold and Kundan, with occasionwear to complete the look.</p>
 
 <p align="center">
   <a href="#the-collections"><strong>View the collections</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#the-kundan-edit"><strong>Explore Kundan</strong></a>
   &nbsp;·&nbsp;
   <a href="#run-locally"><strong>Run locally</strong></a>
   &nbsp;·&nbsp;
@@ -21,7 +23,7 @@
 
 <table>
   <tr>
-    <td width="33.33%"><img src="public/images/jewel-40.jpg" width="100%" alt="Emerald ring in a gold setting"></td>
+    <td width="33.33%"><img src="public/images/jewel-140.jpg" width="100%" alt="Gold wedding choker with matching earrings"></td>
     <td width="33.33%"><img src="public/images/jewel-52.jpg" width="100%" alt="The Nocturne Column Gown in black satin"></td>
     <td width="33.33%"><img src="public/images/jewel-60.jpg" width="100%" alt="The Dune Linen Suit in ivory"></td>
   </tr>
@@ -32,7 +34,24 @@
   </tr>
 </table>
 
-All **324 demo products** are priced in INR. The Kundan collection includes **116 pieces**, from chokers and chandbalis to bridal passas and hathphools. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
+All **324 demo products** are priced in INR. Ready-to-wear includes fabric and care details, selectable sizes, and colour and length variants. Campaign and product photography is bundled with the project.
+
+## The Kundan edit
+
+<table>
+  <tr>
+    <td width="33.33%"><img src="public/images/jewel-149.jpg" width="100%" alt="Mehrab choker with emerald-green accents"></td>
+    <td width="33.33%"><img src="public/images/jewel-173.jpg" width="100%" alt="Chandrika crescent earrings with green drops"></td>
+    <td width="33.33%"><img src="public/images/jewel-214.jpg" width="100%" alt="Aangan bridal set with ruby-red accents"></td>
+  </tr>
+  <tr>
+    <td><strong>Chokers &amp; haars</strong></td>
+    <td><strong>Jhumkas &amp; chandbalis</strong></td>
+    <td><strong>Bridal sets &amp; ornaments</strong></td>
+  </tr>
+</table>
+
+The collection has **116 pieces**, including 112 designs across 14 jewellery types. Browse pearl, emerald-green, ruby-red and rose-pink accents across chokers, bangles, maang tikkas, passas, naths, hathphools and more.
 
 ## From collection to checkout
 
