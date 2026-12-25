@@ -4,6 +4,7 @@ import {motion} from 'framer-motion';
 import {bestsellers,collections,picture,products,testimonials} from './data';
 import {departments} from './edits';
 import {DressWall} from './looks';
+import {GoldArchive} from './gold-archive';
 import {Newsletter,ProductGrid,Reveal,SectionTitle,TextLink} from './ui';
 
 const values=[{Icon:Sparkles,title:'Indian craftsmanship',text:'Inspired by regional goldwork'},{Icon:Diamond,title:'Gold purity',text:'Explore 18K and 22K designs'},{Icon:Truck,title:'Insured delivery',text:'Across India'},{Icon:Gift,title:'Signature packaging',text:'Presented in an Avelore gift box'},{Icon:ShieldCheck,title:'Demo checkout',text:'No payment details required'}];
@@ -23,7 +24,7 @@ export function Home(){return <>
   <section className="section sellers"><div className="container"><Reveal className="section-row"><SectionTitle overline="Most Loved" title="The Maison Favourites"/><TextLink to="/shop?sort=popular">Shop all jewellery</TextLink></Reveal><ProductGrid items={bestsellers}/></div></section>
   <section className="container section"><Reveal className="story-split"><img loading="lazy" src="/images/gold-editorial.jpg" alt="Temple necklace, peacock jhumkas and an antique gold bangle on sandstone"/><div><p className="eyebrow">22K Gold · 916 Purity</p><h2>The Indian<br/><em>Gold Edit</em></h2><p>Explore Lakshmi temple necklaces, peacock jhumkas and granulated bangles. Product pages show metal purity, weight and size where applicable.</p><TextLink to="/shop?purity=22K">Shop 22K Gold</TextLink></div></Reveal></section>
   <section className="container section arrivals"><Reveal className="section-row"><SectionTitle overline="Just arrived" title="New to the Maison"/><TextLink to="/shop?sort=newest">Explore new arrivals</TextLink></Reveal><ProductGrid items={products.filter(p=>p.newArrival&&p.kind==='jewellery').reverse().slice(0,4)}/></section>
-  <section className="jewel-edits section"><div className="container"><Reveal className="section-row"><SectionTitle overline="Fine jewellery" title="Shop by Jewellery Type"/><TextLink to="/shop">Shop all jewellery</TextLink></Reveal><div className="jewel-edit-grid">{collections.slice(0,4).map(c=><Link className="category-card" key={c.id} to={'/collections/'+c.id}><div><img src={picture(c.image)} alt="" loading="lazy"/></div><span>{c.title}<ArrowUpRight size={15}/></span><p>{c.text}</p></Link>)}</div></div></section>
+  <GoldArchive/>
   <section className="signature"><img src="/images/heritage-craft.jpg" alt="" loading="lazy"/><div className="container"><Reveal><p className="eyebrow">The Festive Edit</p><h2>Kundan for<br/><em>the celebrations.</em></h2><Link className="button ivory" to="/collections/kundan">Explore Kundan <ArrowRight size={15}/></Link></Reveal></div></section>
   <section className="wardrobe section"><div className="container"><Reveal className="section-row"><SectionTitle overline="Ready-to-wear" title="The Avelore Wardrobe">Occasionwear and tailoring to pair with your jewellery.</SectionTitle></Reveal>
     <div className="wardrobe-grid">{departments.map(d=><Link className="wardrobe-card" key={d.id} to={'/fashion/'+d.id}><img src={d.image} alt="" loading="lazy"/><div><h3>{d.title}</h3><span>Shop the collection <ArrowUpRight size={15}/></span></div></Link>)}</div>
